@@ -1,6 +1,4 @@
-Welcome to the ultra-router wiki!
-
-# Concepts
+Begin by understanding the core concepts and terminology of ultra router.
 
 ### path key
 String representation of a route or part of it. For example: "/new-cars/:year/:make/:model"
@@ -17,14 +15,14 @@ A spec will either resolve or reject the request to match. No more than one spec
 - *resolve*: `next` or `err` will be called to resolve an exact match or a partial match, respectively. `next` is required, and will be used if `err` is not provided.
 - *reject*: `failure`, if provided, will be called if the spec did not resolve. Reject is issued after resolve.
 
-### matcher
-Provides API methods for a specific route configuration, invoked at runtime by the container. `match`, `prefixMatch`, and `toggle` produce a matcher.
+### match
+Route configuration object that provides entry point to (match, resolve, reject) one or more specs.
 
-### mismatcher
+### container
+Represents runtime environment that dispatches routing requests to matchers.
 
-
-### dispatch
+### mismatch
+Route configuration object to invoke an action when a set of path keys fail to match.
 
 ### settle
-
-### resolve/reject
+Phase after match/resolve to reject specs and run mismatchers.
