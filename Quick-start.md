@@ -43,20 +43,19 @@ Right away you'll notice that ordering matters (like we'd expect in other forms 
 
 The API usage so far consists of three functions: spec, match, and prefixMatch, that are used to build our routing logic.
 
-- _spec_ - accepts path keys + callback functions, returns spec object
+- _spec_ - An object that identifies a route with one or more path keys, and an action to invoke on match.
   - `fn(...pathKeys) => fn(...callbacks) => object`
   - Order of path keys matters: in `b` for intance, `/` represents the primary path key, whereas `/politics` and `/sports` are secondary and could switch places
   - Position of function arguments is fixed: `0:exact match, 1:partial match, 2:neither`
-- _match_ - accepts specs, checks, preMatch callback, returns match object
+- _match_ - Route configuration object that provides entry point to one or more specs.
   - `fn(spec or [...specs], check, preMatch) => object`
   - Provide a spec object or an array of spec objects
-  - Latter 2 arguments: check and preMatch will be explored later
-- _prefixMatch_ -  accepts a prefix path key, match object, preMatch callback, returns prefix-wrapped match object
+  - Arguments `check` and `preMatch` will be explored later
+- _prefixMatch_ - Type of match object that wraps given match object with a prefix. i.e. result of the prefix match determines invocation of containing match object.
   - `fn(prefix, match, preMatch) => object`
-  - `/news` path key is used as prefix for the containing match
-  - preMatch will be explored later
+  - In our example, `/news` path key is used as prefix for the containing match
 
-> ✅ Notice how the route configuration is composed out of small pieces. prefixMatch composes over match and match composes over spec.
+> ✅ Notice how route configuration is composed out of small pieces. prefixMatch composes over match and match composes over spec.
 
 Next we'll make a container compose over matches to enable navigation.
 
@@ -73,9 +72,9 @@ ultra.push('/news/sports') // resolve: b.next
 ultra.push('/news/foo') // resolve: b.err
 ```
 
-:shipit: That was easy! Although don't hit deploy just yet. The weather route could really use user's location to provide a better experience. The challenge is to figure out how to map query string `?loc=<zip>` to the weather route.
+:shipit: That was easy! Although don't hit deploy just yet. The weather route could really use user's location to provide a better experience. The challenge is to figure out how to map url query string `?loc=<zip>` to the weather route.
 
-- Treat query string and hash fragments integral to routing as shown below
+- Treat query string and hash fragments integral to routing
 
 ```JavaScript
 import { check, parseQS, prependPath } from 'ultra'
@@ -129,4 +128,4 @@ This is true, in part because component-based design afforded us this level of f
 
 Quote from one of my favorite React talks by Cheng Lou: [The Spectrum of Abstraction](https://www.youtube.com/watch?v=mVVNJKv9esE) _#throwback_
 
-Try out more thorough [code samples](https://github.com/gt3/ultra-router#resources).
+> Next, explore the [concepts](https://github.com/gt3/ultra-router/wiki/Concepts) section or try out [code samples](https://github.com/gt3/ultra-router#resources).

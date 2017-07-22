@@ -22,6 +22,9 @@ With our places spec shown above:
 ### match
 Route configuration object that provides entry point to (match, resolve, reject) one or more specs.
 
+### prefixMatch
+Type of match object that wraps given match object with a prefix. i.e. result of the prefix match determines invocation of containing match object.
+
 ### container
 Represents runtime environment that dispatches routing requests to matchers.
 
