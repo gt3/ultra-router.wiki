@@ -6,7 +6,7 @@ String representation of a route or part of it. For example: "/new-cars/:year/:m
 - *literal*: Part of the path key that always produces the same match - everything but identifiers.
 
 ### spec
-An object that identifies a route with one or more path keys, and an action to invoke on match. For example: `spec('/places','/places/chicago','/places/mumbai')(next, err, failure)`
+An object that identifies a route with one or more path keys, and an action to invoke on match. For example: `spec('/city','/city/chicago','/city/new york')(next, err, failure)`
 
 Path keys in a spec will be evaluated from left to right. Path key at position 0 is known as *primary* path key. Primary path key must match succesfully for remaining path keys to be considered for matching.
 
@@ -15,9 +15,9 @@ A spec will either resolve or reject the request to match. No more than one spec
 - *resolve*: `next` or `err` will be called to resolve an exact match or a partial match, respectively. `next` is required, and will be used if `err` is not provided.
 - *reject*: `failure`, if provided, will be called if the spec did not resolve. Reject is issued after resolve.
 
-With our places spec shown above:
-1) Request for `/places/boston` will resolve with a partial match - `err` will be called. If err is not provided or null, `next` would've been invoked instead.
-2) Request for `/local-places` or `/local-places/chicago` wil not resolve. `failure` will be invoked once all specs are checked.
+With our city spec shown above:
+1) Request for `/city/boston` will resolve with a partial match - `err` will be called. If err was not provided, `next` would've been invoked instead.
+2) Request for `/state` or `/state/new york` wil not resolve. `failure` will be invoked once all specs are checked.
 
 ### match
 Route configuration object that provides entry point to (match, resolve, reject) one or more specs.
