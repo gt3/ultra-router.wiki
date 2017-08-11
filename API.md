@@ -3,11 +3,11 @@ wip...
 # ultra-router
 
 ## `check(...identifiers)(...checks)`
-Create a validation object to check one or more identifiers with one or more regular expressions (literal/object form).
+Create a validation object to check one or more identifiers with one or more regular expressions (literal/object form). The returned object has keys that are identifiers and values are corresponding regex checks wrapped in an executable function.
 
 ```JavaScript
-check(':year')(/^201[0-7]$/) // 2010 - 2017
-check(':vehicle', ':color')(/.{3}/, /^[a-z]+$/) // at least 3 characters
+let yearChk = check(':year')(/^201[0-7]$/) // 2010 - 2017
+let typeColorChk = check(':type', ':color')(/.{3}/, /^[a-z]+$/) // at least 3 characters
 ```
 
 ## `spec(...pathKeys)(next, err?, fail?)`
@@ -15,25 +15,41 @@ check(':vehicle', ':color')(/.{3}/, /^[a-z]+$/) // at least 3 characters
 Create a spec over one or more path keys and actions.
 
 ```JavaScript
-// show "vehicle" by "year" or "color"
-spec('/:vehicle', '/:vehicle/:year', '/:vehicle/:color')(next, err, fail)
+// show vehicle "type" by "year" or "color"
+let vehicleSpec = spec('/:type', '/:type/:year', '/:type/:color')(next, err, fail)
 
-/**************
-next: on exact match
+```
+
+## `match(spec or [specs], checks?, matchCheck?)`
+
+Create a `match` object from one or more `specs`. Pass `checks` object to validate identifiers. Pass `matchCheck` function to modify current route path before specs are executed.
+
+```JavaScript
+let vehicleMatcher = match(vehicleSpec, {...yearChk, ...typeColorChk})
+```
+
+## `container(matcher or [matchers], mismatcher or [mismatchers]?, instance?, scheduleDispatch?)`
+
+Creates an ultra instance that runs provided matchers for the current url and registers a listener to capture pushstate routing requests. Pass ultra instance to update that instance with new matchers. `scheduleDispatch` controls if the current url should be dispatched. `scheduleDispatch` is true by default if an instance is not provided or if the provided instance has not dispatched yet. Override the default value by providing true/false.
+
+```JavaScript
+let ultra = container(vehicleMatcher)
+
+/*** example run ***/
+/*
+next: called on exact match
   /automobile or /motorcycle
   /automobile/red or /automobile/2017
   /motorcycle/blue or /motorcycle/2017
 
-err: on partial match
+err: called on partial match
   /automobile/2020 or /motorcycle/z
 
-fail: no match
+fail: called after matching is complete and spec did not match
   /z
-**************/
+*/
 ```
 
-
-## `match`
 
 ## `prefixMatch`
 
