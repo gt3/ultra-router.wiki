@@ -1,8 +1,8 @@
-wip...
+### Primary Operations
 
-# ultra-router
+#### `check(...identifiers)(...checks)`
+`identifier: string, check: regex literal/object`
 
-## `check(...identifiers)(...checks)`
 Create a validation object to check one or more identifiers with one or more regular expressions (literal/object form). The returned object has keys that are identifiers and values are corresponding regex checks wrapped in an executable function.
 
 ```JavaScript
@@ -10,7 +10,8 @@ let yearChk = check(':year')(/^201[0-7]$/) // 2010 - 2017
 let typeColorChk = check(':type', ':color')(/.{3}/, /^[a-z]+$/) // at least 3 characters
 ```
 
-## `spec(...pathKeys)(next, err?, fail?)`
+#### `spec(...pathKeys)(next, err?, fail?)`
+`pathKey: string, next,err,fail: function`
 
 Create a spec over one or more path keys and actions.
 
@@ -20,7 +21,8 @@ let vehicleSpec = spec('/:type', '/:type/:year', '/:type/:color')(next, err, fai
 
 ```
 
-## `match(spec or [specs], checks?, matchCheck?)`
+#### `match(specs, checks?, matchCheck?)`
+`specs: object or [object], checks: object, matchCheck: function`
 
 Create a `match` object from one or more `specs`. Pass `checks` object to validate identifiers. Pass `matchCheck` function to modify current route path before specs are executed.
 
@@ -28,16 +30,20 @@ Create a `match` object from one or more `specs`. Pass `checks` object to valida
 let vehicleMatcher = match(vehicleSpec, {...yearChk, ...typeColorChk})
 ```
 
-## `container(matcher or [matchers], mismatcher or [mismatchers]?, instance?, scheduleDispatch?)`
+#### `container(matchers, mismatchers?, instance?, scheduleDispatch?)`
+`matchers, mismatchers: object or [object], instance: object, scheduleDispatch: boolean`
 
-Creates an ultra instance that runs provided matchers for the current url and registers a listener to capture pushstate routing requests. Pass ultra instance to update that instance with new matchers. `scheduleDispatch` controls if the current url should be dispatched. `scheduleDispatch` is true by default if an instance is not provided or if the provided instance has not dispatched yet. Override the default value by providing true/false.
+Creates an ultra instance that runs provided matchers for the current url and registers a listener to handle pushstate routing. Pass ultra instance to update that instance with new matchers. `scheduleDispatch` controls if current url should be dispatched. `scheduleDispatch` is true by default if an instance is not provided or if the provided instance has not dispatched yet. Override the default value by providing true/false.
 
 ```JavaScript
 let ultra = container(vehicleMatcher)
+```
 
+```
 /*** example run ***/
 /*
-next: called on exact match
+
+next: called on exact match for sample routes
   /automobile or /motorcycle
   /automobile/red or /automobile/2017
   /motorcycle/blue or /motorcycle/2017
@@ -47,22 +53,34 @@ err: called on partial match
 
 fail: called after matching is complete and spec did not match
   /z
+
 */
 ```
 
-
-## `prefixMatch`
-
-## `miss`
-
-## `toggle`
-
-## `toggleSelected`
+---
 
 
-# utils
+### Other Operations
 
-## `assignValues`
+#### `prefixMatch`
+
+#### `miss`
+
+#### `toggle`
+
+#### `toggleSelected`
+
+#### `a.link`
 
 
-# ultra
+### Utility Functions
+
+#### `assignValues`
+
+#### `parseQS`
+
+#### `prependPath`
+
+#### `appendPath`
+
+#### `scheduleTask`
