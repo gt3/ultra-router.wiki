@@ -143,12 +143,14 @@ Create anchor (`a`) element or a representation of it (vdom) by calling `createE
 - `hash`: retain hash fragment from current url
 - `history`: retain history by using `replaceState` instead of pushState
 
-`other: object` - other attributes of anchor element provided as key/value pairs will be passed as-is (e.g. `title: 'link to homepage'`)
+`other: object` - these key/value pairs will be passed as-is (e.g. `{ title: 'see product details', children: <value> }`).
 
-Transformed props object passed to `createElement` contains `href`, `style`, and `onClick` as well as `other` attributes provided in the original props parameter. 
+Transformed props object passed to `createElement` contains `href`, `style`, and `onClick` as well as `other` attributes provided in the original props parameter. Configuration props - `createElement, getUltra, state, docTitle, retain` - are filtered out and won't be passed to `createElement`.
 
 `onClick` is a click event handler function that performs navigation when the element is clicked.
 
 Default values `{touchAction: 'manipulation', msTouchAction: 'manipulation'}` are applied to `style`. Override the defaults by setting them to empty string explicitly (e.g. `style: { touchAction: '', msTouchAction: ''  }`).
+
+> `a.link` is a mixin for your DOM library's element factory function (e.g. `React.createElement`).
 
 ---
