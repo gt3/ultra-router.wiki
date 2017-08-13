@@ -74,7 +74,7 @@ Create a prefixed matcher. `prefixKey` can contain literals and identifiers. `ma
 Dectivate/reactivate a matcher. Use `newKey` to identify the matcher later. Replace original matcher with `replacement` matcher.
 
 
-#### `toggleSelected(matchers, key, replacements?`
+#### `toggleSelected(matchers, key, replacements?)`
 `matchers: [object], key: string, replacements: object or [object]`
 
 Toggle multiple matchers identified by `key`. Provide `replacements` to sequentially replace identified matchers.
