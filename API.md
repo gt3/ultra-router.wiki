@@ -59,7 +59,6 @@ fail: called after matching is complete and spec did not match
 
 ---
 
-
 ### Other Operations
 
 #### `prefixMatch(prefixKey, matcher, prematchCheck?)`
@@ -85,17 +84,71 @@ Toggle multiple matchers identified by `key`. Provide `replacements` to sequenti
 
 Create a `missMatcher` to invoke `next` if none of the provided `pathKeys` matched.
 
+---
 
-### Utility Functions
+### Helpers
 
-#### `a.link`
+#### `assignValues(pathKey, values = [])`
+`pathKey: string, values: [string]`
 
-#### `assignValues`
+Create an object by extracting identifiers from pathKey and assigning values sequentially.
 
-#### `parseQS`
+#### `parseQS(qs, ids, options?)`
+`qs: string, ids: [string], options: { delim = ',', defaults = [], decodeValues = false }`
 
-#### `prependPath`
+Extract values for provided `ids` from `qs` (query string). Provide `defaults` for given ids in `options` object. Transform values with `decodeURIComponent` by providing `decodeValues=true`. Multiples values of the same id are delimited with `,`. Use `delim` option to override default character.
 
-#### `appendPath`
+#### `prependPath(values, path)`
+`values: [string], path: string`
 
-#### `scheduleTask`
+Create a joined path by appending list of values to path.
+
+#### `appendPath(values, path)`
+`values: [string], path: string`
+
+Create a joined path by prepending list of values to path.
+
+#### `scheduleTask(cb, wait = false, ms = 0)`
+`cb: function, wait: boolean, ms: number`
+
+Create a timer object to schedule a task (`cb`) to run after a certain period (`ms`) of time. Prevent auto schedule with `wait=true`.
+
+Returned timer object provides `run` and `stop` methods. To schedule task manually call `run()` on the timer object. To stop a scheduled timer call `stop()` on the timer object. Use `active` property of the timer object to check if the timer is running.
+
+
+---
+
+### DOM Helpers
+
+#### `a.link(props)`
+`props = { createElement, getUltra, href, style?, state?, docTitle?, retain?, ...others }`
+
+Create anchor (`a`) element or a representation of it (vdom) by calling `createElement` with transformed `props`.
+
+`createElement: function` - callback function that receives string "a" as first argument followed by `props` object.
+
+`getUltra: function` - return `ultra` instance used to perform navigation (when anchor element is clicked).
+
+`href: string` - provide `href` attribute's value for the anchor tag and use it as the last argument to`history.pushstate`.
+
+`state: object` - first argument to `history.pushstate`.
+
+`docTitle: string` - second argument (title) to `history.pushstate`.
+
+`style: object` - inline `style` attribute's value as JavaScript object
+
+`retain: string` - meta prop to identify the data to retain. Use combination of: `qs`, `hash`, and `history` (e.g. `retain: 'qs history'`)
+
+- `qs`: retain query string from current url
+- `hash`: retain hash fragment from current url
+- `history`: retain history by using `replaceState` instead of pushState
+
+`other: object` - other attributes of anchor element provided as key/value pairs will be passed as-is (e.g. `title: 'link to homepage'`)
+
+Transformed props object passed to `createElement` contains `href`, `style`, and `onClick` as well as `other` attributes provided in the original props parameter. 
+
+`onClick` is a click event handler function that performs navigation when the element is clicked.
+
+Default values `{touchAction: 'manipulation', msTouchAction: 'manipulation'}` are applied to `style`. Override the defaults by setting them to empty string explicitly (e.g. `style: { touchAction: '', msTouchAction: ''  }`).
+
+---
