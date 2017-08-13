@@ -24,7 +24,7 @@ let vehicleSpec = spec('/:type', '/:type/:year', '/:type/:color')(next, err, fai
 #### `match(specs, checks?, matchCheck?)`
 `specs: object or [object], checks: object, matchCheck: function`
 
-Create a `match` object from one or more `specs`. Pass `checks` object to validate identifiers. Pass `matchCheck` function to modify current route path before specs are executed.
+Create a matcher object from one or more `specs`. Pass `checks` object to validate identifiers. Pass `matchCheck` function to modify current route path before specs are executed.
 
 ```JavaScript
 let vehicleMatcher = match(vehicleSpec, {...yearChk, ...typeColorChk})
@@ -33,7 +33,7 @@ let vehicleMatcher = match(vehicleSpec, {...yearChk, ...typeColorChk})
 #### `container(matchers, mismatchers?, instance?, scheduleDispatch?)`
 `matchers, mismatchers: object or [object], instance: object, scheduleDispatch: boolean`
 
-Creates an ultra instance that runs provided matchers for the current url and registers a listener to handle pushstate routing. Pass ultra instance to update that instance with new matchers. `scheduleDispatch` controls if current url should be dispatched. `scheduleDispatch` is true by default if an instance is not provided or if the provided instance has not dispatched yet. Override the default value by providing true/false.
+Create an ultra instance that runs provided matchers for the current url and registers a listener to handle pushstate routing. Pass ultra instance to update that instance with new matchers. `scheduleDispatch` controls if current url should be dispatched. `scheduleDispatch` is true by default if an instance is not provided or if the provided instance has not dispatched yet. Override the default value by providing true/false.
 
 ```JavaScript
 let ultra = container(vehicleMatcher)
@@ -62,18 +62,33 @@ fail: called after matching is complete and spec did not match
 
 ### Other Operations
 
-#### `prefixMatch`
+#### `prefixMatch(prefixKey, matcher, prematchCheck?)`
+`prefixKey: string, matcher: object, prematchCheck: function`
 
-#### `miss`
+Create a prefixed matcher. `prefixKey` can contain literals and identifiers. `matcher` is invoked only if prefixKey matches the path (exactly or partially). Pass `prematchCheck` function to modify current route path before matcher is executed.
 
-#### `toggle`
 
-#### `toggleSelected`
+#### `toggle(matcher, newKey?, replacement?)`
+`newKey: string, matcher, replacement: object`
 
-#### `a.link`
+Dectivate/reactivate a matcher. Use `newKey` to identify the matcher later. Replace original matcher with `replacement` matcher.
+
+
+#### `toggleSelected(matchers, key, replacements?`
+`matchers: [object], key: string, replacements: object or [object]`
+
+Toggle multiple matchers identified by `key`. Provide `replacements` to sequentially replace identified matchers.
+
+
+#### `miss(next, ...pathKeys)`
+`next: function, pathKey: string`
+
+Create a `missMatcher` to invoke `next` if none of the provided `pathKeys` matched.
 
 
 ### Utility Functions
+
+#### `a.link`
 
 #### `assignValues`
 
